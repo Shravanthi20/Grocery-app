@@ -43,7 +43,7 @@ A comprehensive grocery store application built with Electron.js for desktop pla
 ### Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/grocery-store-app.git
+   git clone https://github.com/Shravanthi20/grocery-store-app.git
    cd grocery-store-app
    ```
 
