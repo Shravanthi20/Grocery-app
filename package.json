@@ -1,0 +1,72 @@
+{
+  "name": "grocery-store-app",
+  "productName": "Grocery Store",
+  "version": "1.0.0",
+  "description": "A comprehensive grocery store application built with Electron.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "build": "electron-packager . grocery-store --platform=all --arch=x64 --out=dist/",
+    "build-win": "electron-packager . grocery-store --platform=win32 --arch=x64 --out=dist/",
+    "build-mac": "electron-packager . grocery-store --platform=darwin --arch=x64 --out=dist/",
+    "build-linux": "electron-packager . grocery-store --platform=linux --arch=x64 --out=dist/",
+    "dist": "electron-builder",
+    "clean": "rimraf dist/ && rimraf GroceryStore-win32-x64/"
+  },
+  "keywords": [
+    "grocery",
+    "store",
+    "electron",
+    "shopping",
+    "ecommerce"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/grocery-store-app.git"
+  },
+  "homepage": "https://github.com/yourusername/grocery-store-app#readme",
+  "build": {
+    "appId": "com.yourcompany.grocerystore",
+    "productName": "Grocery Store",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/node_modules/*.d.ts",
+      "!**/node_modules/.bin",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  },
+  "dependencies": {
+    "electron": "^30.0.6"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.6.4",
+    "electron-packager": "^17.1.2",
+    "rimraf": "^5.0.0"
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Menu</title>
+<style>
+    :root{
+        --green:green;
+        --black:black;
+        --box-shadow: 0.5rem 1rem rgba(0,0,0.1);
+        --border: 2rem solid rgba(0,0,0.1);
+        --outline: 0.1rem solid rgba(0,0,0.1);
+    }
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .image-item {
+    position: relative;
+    cursor:pointer;
+  }
+  
+  .image-item img {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover;
+    border-radius: 8px;
+    border:purple solid 2px;
+  }
+  
+  .menu-overlay {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #f9f9f9;
+    box-shadow: 0 10px 16px rgba(0, 0, 0, 0.1);
+    min-width: 120px;
+    z-index: 1;
+  }
+  
+  .menu-overlay.show {
+    display: block;
+  }
+  
+  .menu-overlay a {
+    color: rgb(102, 4, 135);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+  
+  .menu-overlay a:hover {
+    background-color: #ed88f1af;
+  }
+  #category{
+    font-style: italic;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="image-grid">
+  <div class="image-item" onclick="toggleMenu(this)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Chex-Mix-Pile.jpg/330px-Chex-Mix-Pile.jpg" alt="Image 1">
+    <p class="category">Snacks and Branded foods</p>
+    <div class="menu-overlay">
+      <a href="biscuts.html">Biscuits & Cookies</a>
+      <a href="chocolate.html">Chocolates</a>
+      <a href="frozen_food.html">Frozen Veggies & Snacks</a>
+      <a href="indian_mithai.html">Indian mithai</a>
+      <a href="noodles.html">Noodles & Pasta</a>
+      <a href="sauce.html">Spreads, Sauces & Ketchup</a>
+      <a href="cereal.html">Breakfast Cereals</a>
+    </div>
+  </div>
+  <div class="image-item" onclick="toggleMenu(this)">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScvbw194VGA6h48BeOssFFflxuMl69TY2v-qPbKmnsLA&s" alt="Image 2">
+    <p class="category">Beauty & Hygiene</p>
+    <div class="menu-overlay">
+      <a href="hygiene.html">Feminine Hygiene</a>
+      <a href="fragrance.html">Fragrance & Deos</a>
+      <a href="hair.html">Hair care</a>
+      <a href="health.html">Health and medicine</a>
+      <a href="makeup.html">Makeup</a>
+      
+    </div>
+  </div>
+  <div class="image-item" onclick="toggleMenu(this)">
+    <img src="https://www.lalpathlabs.com/blog/wp-content/uploads/2019/01/Fruits-and-Vegetables.jpg" alt="Image 3">
+    <p class="category">Fruits and Vegetables</p>
+    <div class="menu-overlay">
+        <a href="group_proj_fruits.html">Fresh fruits</a>
+        <a href="group_proj_vegetables.html">Fresh vegetables</a>
+    </div>
+  </div>
+</div>
+
+<div class="image-grid">
+    <div class="image-item" onclick="toggleMenu(this)">
+      <img src="https://lh3.googleusercontent.com/proxy/35W-Ux2CxCKFJb8Yg9CzUwnIRTgpIkTv6uUKz8qBHGbp_MPByeYQkc6yGE2kotV5rkPk5M_EVW_FZ1rNldKH17YExH73SPVWZY77VLL8C_QFjAHDmK91dVyWYRKHh5nVVJyQn9Z6uqxEWOY" alt="Image 1">
+      <p class="category">Bakery, Cakes & Diaries</p>
+      <div class="menu-overlay">
+        <a href="group_proj_dairy.html">Dairy products</a>
+        <a href="group_proj_snacks.html">Bakery items</a>
+        <a href="group_proj_pastry.html">Pastries</a>
+        <a href="group_proj_vegan.html">Dairy free(Vegan)</a>
+      </div>
+    </div>
+    <div class="image-item" onclick="toggleMenu(this)">
+      <img src="https://economictimes.indiatimes.com/thumb/msid-72861899,width-1200,height-900,resizemode-4,imgsize-113532/1.jpg?from=mdr" alt="Image 2">
+      <p class="category">Egg,Meats & Fish</p>
+      <div class="menu-overlay">
+        <a href="Fishes.html">Fishes</a>
+        <a href="Mutton.html">Mutton</a>
+        <a href="Eggs.html">Eggs</a>
+        <a href="Chicken.html">Chicken</a>
+       
+      </div>
+    </div>
+    <div class="image-item" onclick="toggleMenu(this)">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDy5dGTHYVavFi66HYGb7L0u7TScrY1a7Veuh0r73HrQ&s" alt="Image 3">
+      <p>Beverages</p>
+      <div class="menu-overlay">
+          <a href="Fruit Juices.html">Fruit Juices</a>
+          <a href="Tea & Coffee.html">Tea & Coffee</a>
+          <a href="Soft Drinks.html">Soft Drinks</a>
+      </div>
+    </div>
+  </div>
+  
+<script>
+  function toggleMenu(element) {
+    var menu = element.querySelector('.menu-overlay');
+    menu.classList.toggle('show');
+  }
+</script>
+
+</body>
+</html>

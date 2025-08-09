@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Grocery Store</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center; 
+      margin: 10; 
+      flex-direction: column; 
+    }
+    #forms {
+      border:plum solid ;
+      display: grid;
+      grid-gap: 10px;
+      align-items: center; 
+      padding: 20px;
+      background-color: rgb(243, 215, 243);
+    }
+    p{
+      color: rgb(163, 19, 163);
+      font-size: 25px;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    span{
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <p ><u>Register!</u></p>
+  <form method ="post" action="ui_homePage.html" id="forms" onsubmit="return validateForm()">
+    <label for="name">Name<span>*</span>:  
+    <input id="name" type="text" min="1" required>
+  </label></br>
+    <label for="email">Email<span>*</span>:  
+    <input id="error" type="email" required>
+  </label></br>
+    <label for="age">Age:    
+    <input id="age" type="date">
+  </label></br>
+    <label for="phone">Phone:  
+    <input id="phone" type="tel">
+  </label></br>
+    <label for="password">Password:
+    <input type="password" id="password" name="password" minlength="6">
+  </label></br>
+    <label for="remember">Remember me:
+    <input type="checkbox" id="remember" name="remember">
+  </label></br>
+    <label for="gender">Gender:  
+    <select id="gender" name="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+    </select></br></br>
+    <input type="submit" >
+  </form>
+
+  <script>
+    function validateForm() {
+      var nameField = document.getElementById("name");
+      var errorField = document.getElementById("error");
+
+      if (!nameField.checkValidity()) {
+        errorField.innerHTML = nameField.validationMessage;
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>

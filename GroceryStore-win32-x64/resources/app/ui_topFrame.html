@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --green: green;
+            --black: black;
+            --box-shadow: 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+            --border: 0.1rem solid rgba(0, 0, 0, 0.1);
+            --outline: 0.1rem solid rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: rgba(143, 78, 161, 0.519);
+            margin: 0; 
+            padding: 0; 
+            font-family: "Dancing Script", cursive;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            border: none;
+            text-decoration: none;
+            transition: all 0.2s linear;
+        }
+        
+        html {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-padding-top: 7rem;
+        }
+        
+        .header {
+            border: solid grey ;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: left;
+            justify-content: space-between;
+            padding: 2rem 5%;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .header a {
+            display: inline-block;
+            margin-right: 0.5rem; 
+            color: purple;
+        }
+        .header .navbar a:hover{
+            color:green;
+        }
+        .Grocery{
+            margin-right: auto;
+        }
+        .icon{
+            border: 0px solid;
+            height:2rem;
+            width: 2rem;
+            line-height: 2rem;
+            border-radius: .5rem;
+            background: #eee;
+            color: var(--black);
+            font-size: 1rem;
+            margin-right: .3rem;
+            text-align: center;
+            position: relative;
+            
+        }
+        .header .icon div:hover{
+            background: var(--green);
+        }
+        .login-register {
+            display: none;
+            position: absolute;
+            top: 1.5rem;
+            left: calc(100% - 80px);
+            background-color: white;
+            border: 1px solid black;
+            padding: 0.5rem; 
+            width: 80px; 
+        }
+        
+        .login-register a {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        .login-register a:hover{
+            background-color: grey;
+        }
+        .addtocartmenu{
+            display: none;
+            position: absolute;
+            top: 1.5rem;
+            left: 80%;
+            background-color: white;
+            border: 1px solid black;
+            padding: 0.5rem; 
+            width: 80px; 
+        }
+        .addtocartmenu a{
+            display: block;
+            margin-bottom: 0.25rem;
+            transition: background-color 0.2s; 
+        }
+        .addtocartmenu a:hover{
+            background-color: lightgrey;
+        }
+        .icon {
+            cursor: pointer;
+            color: black;
+        }
+        
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="ui_homePage.html" class="Grocery" style="color: black;"><i class="fas fa-shopping-basket" style="color: green;"></i>Grocery</a>
+        <form class="search">
+            <input type="search" id="search-box" name="" placeholder="Search product" style="width: 220px;height: 20px;">
+            <label for="search-box" class="fa fa-search"></label>
+        </form>
+        
+        <nav class="navbar">
+            <a href="ui_bottompage.html" target="ui_bottom" class="icon"><i class="fas fa-home" style="color: black;"></i></a>
+            <a href="ui_feature.html" target="ui_bottom" style="color: black;">Features</a>
+            <a href="ui_homePage.html" target="ui_bottom" style="color: black;" >Products</a>
+            <a href="#" class="icon" ><i class="fa-sharp fa-solid fa-bars" style="color: black;"></i></a>
+            <a onclick="toggleAddToCartMenu()"><i class="fa-sharp fa-solid fa-cart-shopping" style="color: black;"></i>
+                <div class="addtocartmenu">
+                    <a href="ui_payment.html" target="ui_bottom">Checkout</a>
+                </div>
+            </a>
+            <a onclick="toggleLoginRegister()"><i class="fa-solid fa-user" style="color: black;"></i>
+                <div class="login-register">
+                    <a href="ui_regdPage.html" target="ui_bottom">Register</a>
+                    <a href="#">Login</a><br>
+                </div>
+            </a>
+        </nav>
+    </header>
+    <script>
+        function toggleLoginRegister() {
+            const loginRegister = document.querySelector('.login-register');
+            loginRegister.style.display = loginRegister.style.display === 'block' ? 'none' : 'block';
+        }
+        function toggleAddToCartMenu() {
+    const addToCartMenu = document.querySelector('.addtocartmenu');
+    addToCartMenu.style.display = addToCartMenu.style.display === 'block' ? 'none' : 'block';   
+}
+
+    </script>
+</body>
+</html>

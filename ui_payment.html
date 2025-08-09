@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash on Delivery Payment Method</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #paymentMessage {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select Payment Method</h1>
+        <div id="paymentMethods">
+            <input type="radio" id="cashOnDelivery" name="payment" value="cashOnDelivery">
+            <label for="cashOnDelivery">Cash on Delivery</label><br>
+        </div>
+        <button onclick="checkout()">Checkout</button>
+        <p id="paymentMessage"></p>
+    </div>
+
+    <script>
+        function checkout() {
+            var paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            if (paymentMethod === "cashOnDelivery") {
+                document.getElementById("paymentMessage").innerHTML = "Your order will be delivered, and you can pay with cash upon delivery.";
+            } 
+            
+            window.location.href = "ui_bottompage.html"; 
+        }
+    </script>
+</body>
+</html>

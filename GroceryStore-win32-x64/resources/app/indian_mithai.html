@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KOIYA</title>
+</head>
+<body>
+    <style>
+        table{
+            border-color: transparent;
+            border-radius: 20px;
+            border-spacing: 20px;
+            width: 1135px;
+            height: 500px;  
+        }
+        th{
+            border-radius: 20px;
+            border-spacing: 20px;
+            width: 1135px;
+            height: 500px;  
+        }
+
+        .table2{
+            border-spacing: 20px;
+            border-radius: 20px;
+            width: 600px;
+            height: 500px;
+        }
+        button{
+            width:200px;
+            height: 70px;
+            font-size: 20px;
+            font-style:normal;
+            color: white;
+            border-color: transparent;
+            background-color: rgb(91, 12, 128);
+            
+        }
+    </style>
+    <img src="https://www.bigbasket.com/media/uploads/banner_images/ZXPL8304-l2-sbf-c-Tasties-Sweets-1200x300-25-mar-24.jpg?tr=w-3840,q=80" width="1130" style="margin-right: 50px;">
+    <table border="1">
+        <th><img src="https://www.bigbasket.com/media/uploads/p/l/40085899_2-amul-frozen-rasmalai.jpg"style="width: 200px;">
+            <h3>Amul Frozen Rasmalai, 500 g </h3><h2><b>₹230</b></h2>
+            <button class="add-to-cart">ADD TO CART</button>
+        </th>
+        <th><img src="https://www.bigbasket.com/media/uploads/p/m/1215390_4-daadis-besan-laddoo.jpg?tr=w-3840,q=80"style="width: 200px;" >
+            <h4>Daadi's Besan Premium Laddoo, 2x200 g Multipack </h4><h2><b>₹158.33</b>&nbsp;&nbsp;<del style="color: gray;"><span style="font-size:smaller;color: gray;">₹380</span></del></h2>
+            <button class="add-to-cart">ADD TO CART</button></th>
+        <th><img src="https://www.bigbasket.com/media/uploads/p/l/40318854_1-tasties-ghee-mysore-pak.jpg" style="width: 200px;">
+            <h4>Tasties Mysore Pak Mithai / Sweet - Made With Desi Ghee, 200 g </h4><h2><b>₹175</b>&nbsp;&nbsp;<del style="color: gray;"><span style="font-size:smaller;color: gray;">₹249</span></del></h2>
+            <button class="add-to-cart">ADD TO CART</button></th>
+        <th><img src="https://www.bigbasket.com/media/uploads/p/l/40058173_2-amul-badam-pista-shrikhand.jpg"style="width: 200px;">
+            <h4>Amul Badam Pista Shrikhand, 200 g </h4><h2><b>₹54</b>&nbsp;&nbsp;<del style="color: gray;"><span style="font-size:smaller;color: gray;">₹57</span></del></h2>
+            <button class="add-to-cart">ADD TO CART</button> </th>   
+    </table>
+    <table  border="1">
+        <th><img src="https://www.bigbasket.com/media/uploads/p/m/40182585_3-amul-malai-peda.jpg?tr=w-3840,q=80"style="width: 200px;">
+            <h4>Amul Malai Peda - Traditional Indian Sweet, 500 g </h4><h2><b>₹250</b></h2>
+            <button class="add-to-cart">ADD TO CART</button> </th>
+        <th><img src="https://www.bigbasket.com/media/uploads/p/l/40289605_1-daadis-kaju-katli.jpg"style="width: 200px;" >
+            <h4>Daadi's Kaju Katli(Celebrate Life EveryDay), 200 g </h4><h2><b>₹220</b></h2>
+            <button class="add-to-cart">ADD TO CART</button></th>
+        <th><img src="https://www.bigbasket.com/media/uploads/p/l/40261713_1-grb-soan-cake-butterscotch-traditional-delicacysweets-dessert-for-celebrations-special-occasions.jpg" style="width: 200px;">
+            <h4>GRB Soan Cake - Butterscotch Sweets 100 g Box</h4><h2><b>₹40</b></h2>
+            <button class="add-to-cart">ADD TO CART</button></th>
+        <th><img src="https://www.bigbasket.com/media/uploads/p/l/40298305_1-bansiwala-kesar-thandai-mix-traditional-indian-sweet.jpg"style="width: 200px;" >
+            <h4>Bansiwala Kesar Thandai Mix - Traditional Indian Sweet, 250 g Jar</h4><h2><b>₹285</b></h2>
+            <button class="add-to-cart">ADD TO CART</button></th>
+    </table>
+    <table class="table2" border="1">
+        <th><img src="https://www.bigbasket.com/media/uploads/p/l/40202777_5-indisecrets-assorted-chikkis.jpg"style="width: 200px;">
+            <h4>IndiSecrets Assorted Chikki With Jaggery, 150 g (6 x 25 g Each) </h4><h2><b>₹89</b>&nbsp;&nbsp;<del style="color: gray;"><span style="font-size:smaller;color: gray;">₹149</span></del></h2>
+            <button class="add-to-cart">ADD TO CART</button> </th>
+        <th><img src="https://www.bigbasket.com/media/uploads/p/m/40001717_2-haldirams-rasgulla.jpg?tr=w-3840,q=80"style="width: 200px;" >
+            <h3>Haldiram's Rasgulla-Traditional Indian Sweet, 500 g Tin</h3><h2><b>₹115</b></h2>
+            <button class="add-to-cart">ADD TO CART</button></th>
+    </table>
+    <script type ="text/javascript">
+        let addToCartBtns = document.querySelectorAll(".add-to-cart");
+    
+        let opt = {
+          initialText: "Add to Cart",
+          textOnClick: "Item Added",
+          interval: 1000,
+        };
+    
+        let setAddToCartText = (addToCartBtn) => {
+          addToCartBtn.innerHTML = opt.textOnClick;
+          let reinit = () => {
+            addToCartBtn.innerHTML = opt.initialText;
+          };
+          setTimeout(reinit, opt.interval);
+        };
+    
+        addToCartBtns.forEach(addToCartBtn => {
+          addToCartBtn.addEventListener("click", () => {
+            setAddToCartText(addToCartBtn);
+          });
+        });
+    </script>
+</body>
+</html>
